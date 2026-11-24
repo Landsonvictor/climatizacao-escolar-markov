@@ -1,0 +1,19 @@
+ n  caso  orcamento  estados_k  estados_disparo  tempo_1swap  tempo_adaptativo  ganho_pct  delta_tempo  soma_contribuicoes  efeitos_locais_favoraveis  efeitos_locais_desfavoraveis
+ 8     6     505000         10                1       75.315            63.120     16.193      -12.196             -12.196                          1                             0
+10     3     839000         22                1      183.954           172.795      6.066      -11.158             -11.158                          1                             0
+10     4     835000         31                1      193.988           179.031      7.710      -14.957             -14.957                          1                             0
+10     6     718000          7                1       74.483            81.517     -9.444        7.034               7.034                          0                             1
+12     1    1070000         11                1      150.048           165.578    -10.350       15.530              15.530                          0                             1
+12     3     855000         57                1      415.400           402.640      3.072      -12.760             -12.760                          1                             0
+12     6     853000         19                1      222.108           221.643      0.209       -0.465              -0.465                          1                             0
+
+ESTADOS:
+  n  caso  estado  eh_inicial  matriculas_estado  melhor_otimo  folga_reais  visitas_esperadas  prob_melhorar_1swap  prob_melhorar_2swap  prob_piorar_2swap  efeito_local_sobre_tempo_baseline  contribuicao_delta_t_adapt_menos_base
+ 8     6     209       False               2614          2707        61000             15.148                    0                0.014              0.042                             -0.805                                -12.196
+10     3     214       False               4135          4246        14000             16.719                    0                0.005              0.050                             -0.667                                -11.158
+10     4     271       False               4646          4661        62000             12.820                    0                0.005              0.080                             -1.167                                -14.957
+10     6     222       False               1776          1816         2000             35.172                    0                0.011              0.006                              0.200                                  7.034
+12     1    3603       False               3988          4438         5000             49.215                    0                0.013              0.000                              0.316                                 15.530
+12     3    2614       False               4508          4770         6000             15.965                    0                0.004              0.056                             -0.799                                -12.760
+12     6    4004       False               4720          4941        11000             28.459                    0                0.007              0.017                             -0.016                                 -0.465
+Arquivos gravados

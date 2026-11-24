@@ -1,0 +1,38 @@
+8/1 states=10 traps=0 t1=61.202 tA=61.202 gain=0.000%
+8/2 states=1 traps=0 t1=0.000 tA=0.000 gain=0.000%
+8/3 states=7 traps=0 t1=49.655 tA=49.655 gain=0.000%
+8/4 states=8 traps=0 t1=58.167 tA=58.167 gain=0.000%
+8/5 states=13 traps=0 t1=63.904 tA=63.904 gain=0.000%
+8/6 states=10 traps=1 t1=75.315 tA=63.120 gain=16.193%
+8/7 states=1 traps=0 t1=0.000 tA=0.000 gain=0.000%
+8/8 states=12 traps=0 t1=51.336 tA=51.336 gain=0.000%
+8/9 states=41 traps=0 t1=114.934 tA=114.934 gain=0.000%
+8/10 states=6 traps=0 t1=32.000 tA=32.000 gain=0.000%
+10/1 states=16 traps=0 t1=108.823 tA=108.823 gain=0.000%
+10/2 states=27 traps=0 t1=137.253 tA=137.253 gain=0.000%
+10/3 states=22 traps=1 t1=183.954 tA=172.795 gain=6.066%
+10/4 states=31 traps=1 t1=193.988 tA=179.031 gain=7.710%
+10/5 states=5 traps=0 t1=64.000 tA=64.000 gain=0.000%
+10/6 states=7 traps=1 t1=74.483 tA=81.517 gain=-9.444%
+10/7 states=15 traps=0 t1=115.931 tA=115.931 gain=0.000%
+10/8 states=2 traps=0 t1=0.000 tA=0.000 gain=0.000%
+10/9 states=1 traps=0 t1=0.000 tA=0.000 gain=0.000%
+10/10 states=1 traps=0 t1=0.000 tA=0.000 gain=0.000%
+12/1 states=11 traps=1 t1=150.048 tA=165.578 gain=-10.350%
+12/2 states=25 traps=0 t1=224.327 tA=224.327 gain=0.000%
+12/3 states=57 traps=1 t1=415.400 tA=402.640 gain=3.072%
+12/4 states=5 traps=0 t1=93.333 tA=93.333 gain=0.000%
+12/5 states=112 traps=0 t1=620.773 tA=620.773 gain=0.000%
+12/6 states=19 traps=1 t1=222.108 tA=221.643 gain=0.209%
+12/7 states=4 traps=0 t1=0.000 tA=0.000 gain=0.000%
+12/8 states=1 traps=0 t1=0.000 tA=0.000 gain=0.000%
+12/9 states=17 traps=0 t1=179.139 tA=179.139 gain=0.000%
+12/10 states=2 traps=0 t1=70.000 tA=70.000 gain=0.000%
+
+SUMMARY
+  n  instances  improved  worsened  tied  infinite  trapped_instances  median_t1  median_t_adapt  mean_gain_pct  max_gain_pct  min_gain_pct
+ 8         10         1         0     9         0                  1  54.751716       54.751716       1.619268     16.192684      0.000000
+10         10         2         1     7         0                  3  91.652829       95.170071       0.433186      7.710410     -9.444444
+12         10         2         1     7         0                  3 164.593263      172.358239      -0.706881      3.071752    -10.350016
+
+ALL: improved 5 worsened 2 ties 23 mean_gain 0.4485244985685931

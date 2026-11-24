@@ -1,0 +1,37 @@
+n=8 rep=1 viable=79 flip=424.1 swap=48.9 reach=1.000
+n=8 rep=2 viable=78 flip=422.4 swap=32.0 reach=1.000
+n=8 rep=3 viable=86 flip=460.2 swap=83.1 reach=1.000
+n=8 rep=4 viable=78 flip=428.9 swap=54.4 reach=0.625
+n=8 rep=5 viable=82 flip=423.6 swap=63.7 reach=1.000
+n=8 rep=6 viable=82 flip=420.5 swap=0.0 reach=1.000
+n=8 rep=7 viable=81 flip=416.2 swap=45.9 reach=1.000
+n=8 rep=8 viable=78 flip=436.2 swap=0.0 reach=1.000
+n=8 rep=9 viable=76 flip=410.5 swap=0.0 reach=1.000
+n=8 rep=10 viable=84 flip=441.1 swap=66.8 reach=1.000
+n=10 rep=1 viable=291 flip=1470.5 swap=149.5 reach=1.000
+n=10 rep=2 viable=311 flip=1331.5 swap=72.0 reach=1.000
+n=10 rep=3 viable=300 flip=1464.0 swap=0.0 reach=1.000
+n=10 rep=4 viable=295 flip=1523.0 swap=175.3 reach=0.409
+n=10 rep=5 viable=300 flip=1510.7 swap=121.2 reach=1.000
+n=10 rep=6 viable=298 flip=1517.0 swap=238.4 reach=0.120
+n=10 rep=7 viable=328 flip=1382.0 swap=72.0 reach=1.000
+n=10 rep=8 viable=316 flip=1329.0 swap=48.0 reach=1.000
+n=10 rep=9 viable=304 flip=1314.8 swap=48.0 reach=1.000
+n=10 rep=10 viable=293 flip=1514.2 swap=212.7 reach=0.147
+n=12 rep=1 viable=1080 flip=5267.1 swap=317.0 reach=0.782
+n=12 rep=2 viable=1076 flip=5238.0 swap=226.3 reach=1.000
+n=12 rep=3 viable=1121 flip=4710.1 swap=0.0 reach=1.000
+n=12 rep=4 viable=1073 flip=5285.2 swap=338.4 reach=0.347
+n=12 rep=5 viable=1168 flip=4811.6 swap=156.2 reach=1.000
+n=12 rep=6 viable=1116 flip=4723.0 swap=0.0 reach=1.000
+n=12 rep=7 viable=1175 flip=5546.8 swap=476.4 reach=0.780
+n=12 rep=8 viable=1057 flip=5190.2 swap=503.6 reach=1.000
+n=12 rep=9 viable=1089 flip=5260.1 swap=350.5 reach=1.000
+n=12 rep=10 viable=1112 flip=4649.5 swap=0.0 reach=1.000
+
+RESUMO
+  n  instancias  mediana_flip  mediana_troca_livre  guloso_ja_otimo  prob_media_sucesso_melhoria  casos_com_otimos_locais  media_otimos_locais
+ 8          10    423.878631            47.400966                3                     0.962500                        1                  0.1
+10          10   1467.252591            96.594392                1                     0.767542                        3                  0.4
+12          10   5214.105827           271.638158                3                     0.890847                        3                  0.5
+TOTAL 30 melhoria garantida 23 com armadilhas 7 guloso otimo 7

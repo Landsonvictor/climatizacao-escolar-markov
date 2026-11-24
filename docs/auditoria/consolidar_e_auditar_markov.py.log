@@ -1,0 +1,4 @@
+                             comparacao  melhorias  pioras  empates  media_delta_tentativas  mediana_delta_tentativas  teste_sinais_p
+Regra mobilidade vs adaptativo anterior          2       1       27               -0.776413                       0.0             1.0
+             Regra mobilidade vs 1-swap          3       2       25               -0.464332                       0.0             1.0
+n= 30 mean times {'tempo_1swap': 111.08323576611728, 'tempo_adaptativo_antigo': 111.39531731692531, 'tempo_regra_mobilidade': 110.61890385003584}

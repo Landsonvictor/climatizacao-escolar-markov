@@ -1,0 +1,13 @@
+Instancias: 30 com armadilhas: 7
+Total armadilhas: 10 com fuga direta 2swap: 10 fuga 2 passos nao monotonicos: 10
+ n  rep  lacuna_matriculas  folga_orcamentaria  vizinhos_1swap_viaveis  quantidade_2swaps_melhoram  melhor_2swap
+ 8    4                 90               17000                       3                           1            90
+10    4                 47                6000                       6                           1            47
+10    6                241                1000                       7                           1           241
+10    6                317               31000                       7                           3           317
+10   10                194               66000                       7                           1           194
+12    1                173               27000                       7                           4           173
+12    4                106                5000                       6                           2           106
+12    4                 75               23000                       5                           1            75
+12    4                225               25000                       7                           7           225
+12    7                647                7000                       6                           9           647

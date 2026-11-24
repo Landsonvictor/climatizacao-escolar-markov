@@ -1,0 +1,39 @@
+n 8 rep 1 gain 0.0 residual -0.0
+n 8 rep 2 gain 0.0 residual -0.0
+n 8 rep 3 gain 0.0 residual -0.0
+n 8 rep 4 gain 4.637468 residual -0.0
+n 8 rep 5 gain 0.0 residual -0.0
+n 8 rep 6 gain 0.0 residual 0.0
+n 8 rep 7 gain 0.0 residual -0.0
+n 8 rep 8 gain 0.0 residual 0.0
+n 8 rep 9 gain 0.0 residual 0.0
+n 8 rep 10 gain 0.0 residual -0.0
+n 10 rep 1 gain 0.0 residual -0.0
+n 10 rep 2 gain 0.0 residual -0.0
+n 10 rep 3 gain 0.0 residual 0.0
+n 10 rep 4 gain 8.080148 residual -0.0
+n 10 rep 5 gain 0.0 residual -0.0
+n 10 rep 6 gain 26.260456 residual 0.0
+n 10 rep 7 gain 0.0 residual -0.0
+n 10 rep 8 gain 0.0 residual -0.0
+n 10 rep 9 gain 0.0 residual -0.0
+n 10 rep 10 gain 12.410184 residual 0.0
+n 12 rep 1 gain 5.135924 residual -0.0
+n 12 rep 2 gain 0.0 residual -0.0
+n 12 rep 3 gain 0.0 residual 0.0
+n 12 rep 4 gain 1.716963 residual -0.0
+n 12 rep 5 gain 0.0 residual -0.0
+n 12 rep 6 gain 0.0 residual 0.0
+n 12 rep 7 gain 4.327548 residual -0.0
+n 12 rep 8 gain 0.0 residual -0.0
+n 12 rep 9 gain 0.0 residual -0.0
+n 12 rep 10 gain 0.0 residual 0.0
+Validated gains: 7 of 30 max residual: 1.6258105972610792e-12
+Gain median positive 4.609532391891049 range 0.5073639004288067 11.013719445939804
+States with negative delta 9 positive 1
+Top contributions  n  rep  estado  visitas_esperadas  delta_local  contribuicao_para_tadapt_menos_t1
+10    6     868          17.065898    -0.819616                         -13.987483
+10   10     419          17.283811    -0.718024                         -12.410184
+10    6     117          18.243282    -0.672739                         -12.272973
+10    4     314          14.746007    -0.547955                          -8.080148
+12    1     756          24.578284    -0.208962                          -5.135924

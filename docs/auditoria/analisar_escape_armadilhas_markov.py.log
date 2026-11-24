@@ -1,0 +1,16 @@
+ARMADILHAS 10
+ n  rep  estado  matriculas_iniciais  lacuna_ate_otimo  vizinhos_1swap  vizinhos_2swap  prob_melhoria_direta_1swap  prob_melhoria_direta_2swap  tempo_esperado_melhoria_1swap  tempo_esperado_melhoria_2swap  tempo_esperado_melhoria_adaptativo
+ 8    4      15                 3394                90               3               2                           0                      0.0139                        68.8995                       216.0000                             59.5628
+10    4     314                 3282                47               6              12                           0                      0.0050                       192.3460                       285.2837                            176.2096
+10    6     117                 2953               241               7              12                           0                      0.0050                       256.9564                       256.3229                            220.2740
+10    6     868                 2877               317               7              14                           0                      0.0150                        79.7486                       103.2479                             65.7621
+10   10     419                 3156               194               7              13                           0                      0.0050                       217.0785                       367.5348                            195.6740
+12    1     756                 3994               173               7              17                           0                      0.0089                       105.1089                       166.4567                             97.7295
+12    4     504                 5112               106               6              16                           0                      0.0044                       195.7113                       319.1328                            192.2783
+12    4     745                 5143                75               5              22                           0                      0.0022                       370.3678                       766.7338                            364.2886
+12    4    1449                 4993               225               7              17                           0                      0.0156                        64.8442                        84.1479                             58.9227
+12    7    3849                 3983               647               6              40                           0                      0.0200                        42.0674                        35.8985                             33.1518
+ESTADOS ALCANCAVEIS 30 com garantia 30
+Adaptativo melhor que 1swap (escape) 10
+2swap isolado inf 0
+medianas {'tempo_esperado_melhoria_1swap': 148.7274402490662, 'tempo_esperado_melhoria_2swap': 236.161430547274, 'tempo_esperado_melhoria_adaptativo': 136.96953974164154}

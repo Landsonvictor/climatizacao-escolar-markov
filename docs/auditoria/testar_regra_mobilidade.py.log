@@ -1,0 +1,21 @@
+Desenvolvimento 8
+Desenvolvimento 10
+Desenvolvimento 12
+CALIBRACAO
+  limiar  ganho_medio  melhorias  pioras  empates  infinito
+    0.0     1.100879        7.0     0.0     23.0       0.0
+    0.1     1.100879        7.0     0.0     23.0       0.0
+    0.2     1.100879        7.0     0.0     23.0       0.0
+    0.3     0.816480        6.0     0.0     24.0       0.0
+    0.5     0.419183        4.0     0.0     26.0       0.0
+    1.0     0.030282        1.0     0.0     29.0       0.0
+LIMIAR CONGELADO 0.2
+Teste novo 8
+Teste novo 10
+Teste novo 12
+TESTE INDEPENDENTE
+ grupo  instancias  melhorias  pioras  empates  ganho_medio_pct  ganho_mediano_pct  infinito
+    8          10          0       0       10         0.000000                0.0         0
+   10          10          3       0        7         1.492153                0.0         0
+   12          10          0       2        8        -0.522931                0.0         0
+total          30          3       2       25         0.323074                0.0         0

@@ -1,0 +1,3 @@
+ganhou,instancias,mediana_folga_relativa,mediana_estados,mediana_gap_matriculas,mediana_vizinhos_viaveis,mediana_taxa_1swap_viavel,casos_com_armadilhas,total_armadilhas,inicio_ja_otimo
+False,23,0.13885505481120586,11.0,407.0,7.0,0.2247474747474748,0,0,7
+True,7,0.18377693282636248,24.0,835.0,18.0,0.31619047619047624,7,10,0

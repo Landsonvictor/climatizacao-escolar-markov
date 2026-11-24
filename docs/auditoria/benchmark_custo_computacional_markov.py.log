@@ -1,0 +1,25 @@
+Concluído tamanho 8
+Concluído tamanho 10
+Concluído tamanho 12
+
+ n       algoritmo  mediana_us  media_us  amostras
+ 8           1swap    8.438918  8.657335        30
+ 8           2swap    8.466841  8.952939        30
+ 8 adapt_com_cache    8.952116  8.927816        30
+ 8 adapt_sem_cache   25.203802 26.551380        30
+10           1swap    8.580440  8.920900        30
+10           2swap    8.633494  8.713797        30
+10 adapt_com_cache    9.137504  9.512301        30
+10 adapt_sem_cache   40.180601 40.971190        30
+12           1swap    9.072716  9.112541        30
+12           2swap    9.316324  9.402659        30
+12 adapt_com_cache   10.401283 10.880796        30
+12 adapt_sem_cache   67.678068 68.428798        30
+
+Python: 3.13.5
+NumPy: 2.3.5
+Pandas: 2.2.3
+Plataforma: Linux-6.18.57-x86_64-with-glibc2.41
+CPU: não informado
+Tentativas por execução: 1600; repetições: 3; 10 instâncias por n; tempo process_time_ns.
+

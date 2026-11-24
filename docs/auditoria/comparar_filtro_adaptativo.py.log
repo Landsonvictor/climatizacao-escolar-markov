@@ -1,0 +1,5 @@
+new vs old better/worse/tie 2 1 27
+ n  rep         t1  t_adapt_antigo  caso  tempo_regra  ganho_novo_vs_antigo_pct
+ 8    1  64.000000       59.428571     1    64.000000                 -7.692308
+12    3 157.500000      173.694030     3   157.500000                  9.323308
+12    5 198.929342      210.599145     5   198.929342                  5.541239

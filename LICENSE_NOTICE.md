@@ -1,0 +1,1 @@
+Os scripts originais deste projeto são fornecidos para fins de reprodução acadêmica. Uma licença de software formal e a conferência das condições de redistribuição dos dados do INEP devem ser definidas antes da publicação do repositório. Não são incluídos PDFs de artigos de terceiros.

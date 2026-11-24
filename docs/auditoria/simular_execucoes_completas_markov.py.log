@@ -1,0 +1,18 @@
+Concluidas instancias n=8
+Concluidas instancias n=10
+Concluidas instancias n=12
+ n  algoritmo  execucoes  sucessos  mediana_tentativas  media_tentativas  mediana_cpu_ms  media_cpu_ms  media_diagnosticos  taxa_sucesso_pct
+ 8      1swap        300       300                28.0         54.356667        0.043798      0.081968            0.000000             100.0
+ 8      adapt        300       300                28.5         54.190000        0.059705      0.100397            5.343333             100.0
+ 8 mobilidade        300       300                28.5         54.190000        0.059602      0.100013            5.343333             100.0
+10      1swap        300       300                45.0         97.853333        0.065843      0.163275            0.000000             100.0
+10      adapt        300       300                42.5         90.990000        0.083038      0.176665            6.586667             100.0
+10 mobilidade        300       300                42.5         90.990000        0.083640      0.194360            6.586667             100.0
+12      1swap        300       300                80.5        192.033333        0.118926      0.312903            0.000000             100.0
+12      adapt        300       300                79.5        193.853333        0.164347      0.402781           13.446667             100.0
+12 mobilidade        300       300                79.5        193.853333        0.164847      0.401636           13.446667             100.0
+Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; Linux-6.18.57-x86_64-with-glibc2.41
+Reps=30 limite=25000; tempo de CPU process_time_ns; alvo calculado antes da cronometragem.
+Cadeia: hold de 50%, sorteio de swaps e rejeicao por orcamento. Inicio guloso.
+Taxa de sucesso dentro do limite, nao probabilidade exata de atingir o otimo.
+

@@ -1,0 +1,6 @@
+Budget: 6142500 k 68 status 0 msg Optimization terminated successfully. (HiGHS Status 7: Optimal) gap 0.0
+escolas 68 matriculas 40826 gasto 6142000 sobra 500
+Budget: 12285000 k 110 status 0 msg Optimization terminated successfully. (HiGHS Status 7: Optimal) gap 0.0
+escolas 110 matriculas 67319 gasto 12284000 sobra 1000
+Budget: 18427500 k 144 status 0 msg Optimization terminated successfully. (HiGHS Status 7: Optimal) gap 0.0
+escolas 144 matriculas 90781 gasto 18426000 sobra 1500

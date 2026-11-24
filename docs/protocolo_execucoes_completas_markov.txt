@@ -1,0 +1,4 @@
+Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; Linux-6.18.57-x86_64-with-glibc2.41
+Reps=30 limite=25000; tempo de CPU process_time_ns; alvo calculado antes da cronometragem.
+Cadeia: hold de 50%, sorteio de swaps e rejeicao por orcamento. Inicio guloso.
+Taxa de sucesso dentro do limite, nao probabilidade exata de atingir o otimo.

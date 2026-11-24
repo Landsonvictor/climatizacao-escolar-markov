@@ -1,0 +1,26 @@
+RESUMO:
+  ganhou  instancias  mediana_folga_relativa  mediana_estados  mediana_gap_matriculas  mediana_vizinhos_viaveis  mediana_taxa_1swap_viavel  casos_com_armadilhas  total_armadilhas  inicio_ja_otimo
+  False          23                0.138855             11.0                   407.0                       7.0                   0.224747                     0                 0                7
+   True           7                0.183777             24.0                   835.0                      18.0                   0.316190                     7                10                0
+
+BENEFICIADAS:
+  n  rep  folga_relativa  estados_k  gap_inicial  otimos_locais_subotimos  otimos_locais_resgataveis_2swap  ganho_pct
+ 8    4        0.175520          6          362                        1                                1   8.531961
+10    4        0.206790         21          380                        1                                1   4.609532
+10    6        0.203757         24          579                        2                                2  11.013719
+10   10        0.225603         23         1152                        1                                1   5.835239
+12    1        0.109551         28         1193                        1                                1   1.620070
+12    4        0.123423         28          835                        3                                3   0.507364
+12    7        0.183777        111         1012                        1                                1   0.908472
+
+ARMADILHAS FORA DOS BENEFICIADOS:
+ Empty DataFrame
+Columns: [n, rep, otimos_locais_subotimos]
+Index: []
+
+CORRELACOES (nao causal):
+folga_relativa 0.39877823850293187
+estados_k 0.36067598168483933
+gap_inicial 0.21561238092284504
+taxa_1swap_viavel_media 0.28155208965167633
+otimos_locais_subotimos 0.8295179076653292

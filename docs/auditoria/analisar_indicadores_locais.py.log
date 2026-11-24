@@ -1,0 +1,21 @@
+Concluido desenvolvimento
+Concluido validacao
+
+Estados de ativacao 17 na validacao 7
+
+CASOS VALIDAÇÃO COM ALTERAÇÃO
+  n  caso resultado  ganho_pct  folga_pct  p_mov_swap1  p_mov_swap2  p_melhora_swap2  p_piora_swap2  delta_matriculas_swap1  delta_matriculas_swap2
+ 8     6   melhora    16.1927    12.0792       0.1562       0.0556           0.0139         0.0417                -39.1875                -12.5278
+10     3   melhora     6.0659     1.6687       0.1400       0.0550           0.0050         0.0500                -59.2200                -27.6000
+10     4   melhora     7.7104     7.4251       0.2000       0.0850           0.0050         0.0800                -81.7400                -50.0950
+10     6     piora    -9.4444     0.2786       0.0625       0.0167           0.0111         0.0056                 -9.9792                 -0.5056
+12     1     piora   -10.3500     0.4673       0.0556       0.0133           0.0133         0.0000                 -9.1944                  3.2911
+12     3   melhora     3.0718     0.7018       0.1528       0.0600           0.0044         0.0556                -52.2917                -32.2978
+12     6   melhora     0.2095     1.2896       0.0714       0.0238           0.0071         0.0167                -19.1000                 -5.0643
+
+RESUMO
+           folga_pct                    p_mov_swap1                  p_mov_swap2                   p_melhora_swap2                   p_piora_swap2                   delta_matriculas_swap1                     delta_matriculas_swap2                   
+                min   median       max         min   median     max         min   median      max             min   median      max           min   median      max                    min    median       max                    min    median      max
+resultado                                                                                                                                                                                                                                               
+melhora     0.70175  1.66865  12.07921     0.07143  0.15278  0.2000     0.02381  0.05556  0.08500         0.00444  0.00500  0.01389       0.01667  0.05000  0.08000              -81.74000 -52.29167 -19.10000              -50.09500 -27.60000 -5.06429
+piora       0.27855  0.37292   0.46729     0.05556  0.05903  0.0625     0.01333  0.01500  0.01667         0.01111  0.01222  0.01333       0.00000  0.00278  0.00556               -9.97917  -9.58681  -9.19444               -0.50556   1.39278  3.29111
