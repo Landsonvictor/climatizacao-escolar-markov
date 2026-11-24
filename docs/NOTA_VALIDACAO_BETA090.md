@@ -34,10 +34,10 @@ Ganhos percentuais de instâncias com ponto inicial já ótimo são definidos co
 
 ## Executar
 
-Coloque `validar_adaptativo_beta090.py` na raiz do repositório junto aos scripts históricos e execute:
+Execute a partir da raiz do projeto:
 
 ```bash
-python validar_adaptativo_beta090.py
+python scripts/validar_adaptativo_beta090.py
 ```
 
-O programa gera na mesma pasta `validacao_beta090_30_casos.csv` e `validacao_beta090_resumo.csv`. Para preservar histórico, recomenda-se executar em uma cópia do projeto e transferir as duas saídas para `results/` após conferência.
+O programa grava `results/validacao_beta090_30_casos.csv` e `results/validacao_beta090_resumo.csv`. Para preservar o histórico, execute em uma cópia do projeto antes de atualizar os CSVs registrados.

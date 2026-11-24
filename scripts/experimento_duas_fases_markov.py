@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import spsolve
 from experimento_markov_climatizacao import instance
-ROOT=Path(__file__).parent
+ROOT=Path(__file__).parent.parent
 
 def calc(d,budget):
     d=d.reset_index(drop=True)
@@ -24,7 +24,8 @@ def calc(d,budget):
     k=len(trace)
     states=[]
     for s in range(1<<n):
-        if s.bit_count()!=k: continue
+        if bin(s).count("1") != k:
+            continue
         if sum(cost[j] for j in range(n) if s>>j&1)<=budget:states.append(s)
     enroll={s:sum(stud[j] for j in range(n) if s>>j&1) for s in states}
     best=max(enroll.values()); target={s for s in states if enroll[s]==best}
@@ -55,10 +56,10 @@ def calc(d,budget):
             'greedy_codes':';'.join(str(d.codigo_escola.iloc[i]) for i in trace)}
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in (8,10,12):
         d,b=instance(df,n)
         r=calc(d,b);rows.append(r);print(r,flush=True)
-    pd.DataFrame(rows).to_csv(ROOT/'resultados_duas_fases_markov.csv',index=False)
+    pd.DataFrame(rows).to_csv(ROOT/'results'/'resultados_duas_fases_markov.csv',index=False)
 if __name__=='__main__':main()

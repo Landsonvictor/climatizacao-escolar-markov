@@ -15,8 +15,11 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import spsolve
-ROOT=Path(__file__).parent
-SEED=20261107
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+RESULTS = ROOT / "results"
+
+SEED = 20261107
 
 def sample_instance(df, n, rep):
     rng=np.random.default_rng(SEED+1000*n+rep)
@@ -105,7 +108,11 @@ def calc(data,budget):
         guloso_otimo=greedy in target)
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df = pd.read_csv(
+        DATA / "cenario_misto_climatizacao_2025.csv",
+        dtype={"codigo_escola": str}
+    ).sort_values("codigo_escola").reset_index(drop=True)
+
     rows=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -113,14 +120,20 @@ def main():
             r=calc(d,b);r['rep']=rep+1;rows.append(r)
             print(f'n={n} rep={rep+1} viable={r["estados_viaveis"]} flip={r["tempo_flip_vazio"]:.1f} swap={r["tempo_troca_livre_guloso"]:.1f} reach={r["prob_otimo_troca_melhoria"]:.3f}',flush=True)
     out=pd.DataFrame(rows)
-    out.to_csv(ROOT/'resultados_30_instancias_markov.csv',index=False)
+    out.to_csv(
+        RESULTS / "resultados_30_instancias_markov.csv",
+        index=False
+    )
     summary=out.groupby('n').agg(instancias=('rep','count'),mediana_flip=('tempo_flip_vazio','median'),
         mediana_troca_livre=('tempo_troca_livre_guloso','median'),
         guloso_ja_otimo=('guloso_otimo','sum'),
         prob_media_sucesso_melhoria=('prob_otimo_troca_melhoria','mean'),
         casos_com_otimos_locais=('otimos_locais_subotimos',lambda a:int((a>0).sum())),
         media_otimos_locais=('otimos_locais_subotimos','mean')).reset_index()
-    summary.to_csv(ROOT/'resumo_30_instancias_markov.csv',index=False)
+    summary.to_csv(
+        RESULTS / "resumo_30_instancias_markov.csv",
+        index=False
+    )
     print('\nRESUMO\n',summary.to_string(index=False),flush=True)
     print('TOTAL',len(out),'melhoria garantida',sum(out.prob_otimo_troca_melhoria>=1-1e-10),'com armadilhas',sum(out.otimos_locais_subotimos>0),'guloso otimo',out.guloso_otimo.sum(),flush=True)
 if __name__=='__main__':main()

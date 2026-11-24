@@ -4,11 +4,11 @@ import numpy as np
 import pandas as pd
 from comparar_30_instancias_markov import sample_instance
 from comparar_operadores_swap_markov import instance, kernel
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 def main():
-    base=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
-    r=pd.read_csv(ROOT/'resultados_swap_adaptativo_30_instancias.csv')
+    base=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    r=pd.read_csv(ROOT/'results'/'resultados_swap_adaptativo_30_instancias.csv')
     r=r[np.isclose(r.beta,1.0)].copy()
     out=[]
     for n in (8,10,12):
@@ -37,14 +37,14 @@ def main():
                 tempo_1swap=rec.tempo_1swap,tempo_adaptativo=rec.tempo_adaptativo,
                 ganho_pct=rec.melhoria_pct,ganhou=bool(rec.tempo_adaptativo<rec.tempo_1swap-1e-7)))
     df=pd.DataFrame(out)
-    df.to_csv(ROOT/'diagnostico_estrutural_30_instancias.csv',index=False)
+    df.to_csv(ROOT/'results'/'diagnostico_estrutural_30_instancias.csv',index=False)
     s=df.groupby('ganhou').agg(instancias=('n','count'),mediana_folga_relativa=('folga_relativa','median'),
         mediana_estados=('estados_k','median'),mediana_gap_matriculas=('gap_inicial','median'),
         mediana_vizinhos_viaveis=('vizinhos_1swap_inicial','median'),
         mediana_taxa_1swap_viavel=('taxa_1swap_viavel_media','median'),
         casos_com_armadilhas=('otimos_locais_subotimos',lambda x:int((x>0).sum())),
         total_armadilhas=('otimos_locais_subotimos','sum'),inicio_ja_otimo=('inicio_otimo','sum')).reset_index()
-    s.to_csv(ROOT/'resumo_diagnostico_estrutural.csv',index=False)
+    s.to_csv(ROOT/'results'/'resumo_diagnostico_estrutural.csv',index=False)
     print('RESUMO:\n',s.to_string(index=False))
     print('\nBENEFICIADAS:\n',df[df.ganhou][['n','rep','folga_relativa','estados_k','gap_inicial','otimos_locais_subotimos','otimos_locais_resgataveis_2swap','ganho_pct']].to_string(index=False))
     print('\nARMADILHAS FORA DOS BENEFICIADOS:\n',df[(~df.ganhou)&(df.otimos_locais_subotimos>0)][['n','rep','otimos_locais_subotimos']].to_string(index=False))

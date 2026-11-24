@@ -8,11 +8,11 @@ from comparar_operadores_swap_markov import instance, kernel, expected_time
 from validacao_independente_markov import sample_holdout, SEED_HOLDOUT
 from verificar_ergodicidade_absorcao import analise_cadeia
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 BETA = 0.90
 
 def run():
-    df = pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df = pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     records=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -41,7 +41,7 @@ def run():
                                 delta=t1-ta,erro_tempo_absorcao=abs(ta-audit['tempo_absorcao'])))
         print(f'Concluidas as 10 instancias independentes de n = {n}',flush=True)
     out=pd.DataFrame(records)
-    out.to_csv(ROOT/'validacao_beta090_30_casos.csv',index=False)
+    out.to_csv(ROOT/'results'/'validacao_beta090_30_casos.csv',index=False)
     ag=[]
     for label, group in [(str(n),g) for n,g in out.groupby('n')]+ [('total',out)]:
         dif=group.delta
@@ -50,7 +50,7 @@ def run():
                        ganho_medio_pct=float(group.ganho_pct.mean()),mediana_1swap=float(group.tempo_1swap.median()),mediana_beta090=float(group.tempo_adaptativo.median()),
                        maior_erro_tempo=float(group.erro_tempo_absorcao.max())))
     summary=pd.DataFrame(ag)
-    summary.to_csv(ROOT/'validacao_beta090_resumo.csv',index=False)
+    summary.to_csv(ROOT/'results'/'validacao_beta090_resumo.csv',index=False)
     print(summary.to_string(index=False))
 
 if __name__=='__main__':run()

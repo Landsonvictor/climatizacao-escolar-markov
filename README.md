@@ -15,28 +15,28 @@ Pacote de pesquisa para reproduzir experimentos de alocação de orçamento de c
 python -m venv .venv
 # ative o ambiente virtual em seu sistema
 pip install -r requirements.txt
-python verificar_projeto.py
+python scripts/verificar_projeto.py
 ```
 
-Os scripts históricos permanecem **na raiz** para conservar as referências relativas internas, e também estão copiados em `scripts/` apenas para consulta. **Execute sempre da raiz**, não diretamente da pasta `scripts/`.
+Os pontos de entrada ficam em `scripts/`. Os experimentos leem as bases em `data/` e gravam as saídas e tabelas intermediárias em `results/`.
 
 Para refazer o cenário simulado, sem sobrescrever o arquivo registrado:
 
 ```bash
-python gerar_cenario_misto_climatizacao.py data/escolas_custos_uniformes_2025.tsv cenario_teste.csv
+python scripts/gerar_cenario_misto_climatizacao.py data/escolas_custos_uniformes_2025.tsv results/cenario_teste.csv
 ```
 
 Para executar as etapas principais sequencialmente em cópia do projeto (algumas podem levar tempo):
 
 ```bash
-python comparar_30_instancias_markov.py
-python testar_swap_adaptativo_markov.py
-python validacao_independente_markov.py
-python testar_regra_mobilidade.py
-python consolidar_e_auditar_markov.py
+python scripts/comparar_30_instancias_markov.py
+python scripts/testar_swap_adaptativo_markov.py
+python scripts/validacao_independente_markov.py
+python scripts/testar_regra_mobilidade.py
+python scripts/consolidar_e_auditar_markov.py
 ```
 
-**Atenção:** alguns scripts escrevem arquivos CSV na raiz. Os resultados anteriormente registrados também estão preservados em `results/`. Faça a execução numa cópia para comparar. Scripts de benchmark podem demorar mais ou variar por hardware.
+**Atenção:** executar um experimento diretamente pode atualizar os CSVs de mesmo nome em `results/`. A auditoria integral usa uma cópia temporária e preserva os resultados registrados. Os tempos de CPU variam por ambiente.
 
 ## Colab
 
@@ -46,7 +46,7 @@ Abra `notebooks/reproducao_colab.ipynb` no Google Colab e envie o arquivo ZIP do
 
 - `data/`: dados derivados e cenário de entrada
 - `results/`: tabelas de resultados registradas
-- `scripts/`: cópias organizadas dos scripts
+- `scripts/`: scripts de execução e auditoria
 - `docs/`: método, limitações, síntese, ambiente e totais verificados
 - `notebooks/`: notebook para Colab
 
@@ -61,9 +61,9 @@ Foi executada a sequência completa de 21 scripts em ambiente Linux/Python 3.13.
 Para reproduzir a sequência integral, a partir da raiz:
 
 ```bash
-python auditar_integral.py
+python scripts/auditar_integral.py
 ```
 
 O script usa uma cópia temporária, sem sobrescrever os resultados do repositório. Para aproximar o ambiente testado, consulte `requirements-auditoria.txt` e `docs/auditoria/ambiente.txt`.
 
-O export bibliográfico de terceiros foi retirado do pacote de publicação por não ser necessário aos experimentos. Os tempos de CPU atuais na raiz são os da auditoria; os anteriores permanecem nas referências.
+O export bibliográfico de terceiros foi retirado do pacote de publicação por não ser necessário aos experimentos. As referências históricas da auditoria permanecem em `docs/auditoria/referencia/`.

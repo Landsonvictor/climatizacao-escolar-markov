@@ -1,6 +1,6 @@
 """Execucoes completas e pareadas ate o otimo nas 30 instancias de validacao.
 Use: python simular_execucoes_completas_markov.py
-Somente leitura; requer cenario_misto_climatizacao_2025.csv.
+Lê data/cenario_misto_climatizacao_2025.csv e grava em results/.
 Cronometra CPU de simulacao incluindo diagnosticos e cache, EXCLUINDO
 construcao inicial da amostra e calculo do alvo otimo exato (metodo de referencia).
 """
@@ -12,7 +12,7 @@ import pandas as pd
 from validacao_independente_markov import sample_holdout
 from comparar_operadores_swap_markov import instance
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 REPS=30
 MAX_STEPS=25000
 SEED=2026110706
@@ -79,7 +79,7 @@ def run(start,target,costs,mats,budget,mode,seed):
     return steps,cpu_ms,state in target,cache_misses
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -94,12 +94,12 @@ def main():
                     rows.append(dict(n=n,caso=rep+1,repeticao=r+1,semente=seed,algoritmo=mode,orcamento=b,escolas_otimas=k,inicio_otimo=start in target,tentativas=attempts,cpu_ms=cpu,sucesso=success,diagnosticos_cache=misses,limite_tentativas=MAX_STEPS))
         print(f'Concluidas instancias n={n}',flush=True)
     raw=pd.DataFrame(rows)
-    raw.to_csv(ROOT/'execucoes_completas_markov.csv',index=False)
+    raw.to_csv(ROOT/'results'/'execucoes_completas_markov.csv',index=False)
     summary=raw.groupby(['n','algoritmo']).agg(execucoes=('tentativas','size'),sucessos=('sucesso','sum'),mediana_tentativas=('tentativas','median'),media_tentativas=('tentativas','mean'),mediana_cpu_ms=('cpu_ms','median'),media_cpu_ms=('cpu_ms','mean'),media_diagnosticos=('diagnosticos_cache','mean')).reset_index()
     summary['taxa_sucesso_pct']=100*summary.sucessos/summary.execucoes
-    summary.to_csv(ROOT/'resumo_execucoes_completas_markov.csv',index=False)
+    summary.to_csv(ROOT/'results'/'resumo_execucoes_completas_markov.csv',index=False)
     env=f'Python {sys.version.split()[0]}; NumPy {np.__version__}; pandas {pd.__version__}; {platform.platform()}\nReps={REPS} limite={MAX_STEPS}; tempo de CPU process_time_ns; alvo calculado antes da cronometragem.\nCadeia: hold de 50%, sorteio de swaps e rejeicao por orcamento. Inicio guloso.\nTaxa de sucesso dentro do limite, nao probabilidade exata de atingir o otimo.\n'
-    (ROOT/'protocolo_execucoes_completas_markov.txt').write_text(env,encoding='utf-8')
+    (ROOT/'results'/'protocolo_execucoes_completas_markov.txt').write_text(env,encoding='utf-8')
     print(summary.to_string(index=False),flush=True)
     print(env)
 if __name__=='__main__':main()

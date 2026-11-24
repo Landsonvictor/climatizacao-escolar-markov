@@ -7,10 +7,10 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 from comparar_30_instancias_markov import sample_instance
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 def run():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[];inst=[]
     for n in (8,10,12):
       for rep in range(10):
@@ -46,8 +46,8 @@ def run():
           trap_needing_nonimprove+=bool(bridge)
           rows.append(dict(n=n,rep=rep+1,estado=int(s),codigo_selecionadas=';'.join(sub.codigo_escola.iloc[i] for i in sel),orcamento=B,escolas_concluidas=int(kmax),matriculas_estado=int(m[s]),matriculas_otimas=int(best),lacuna_matriculas=int(best-m[s]),custo_estado=int(c[s]),folga_orcamentaria=int(B-c[s]),vizinhos_1swap_viaveis=len(one),vizinhos_2swap_viaveis=len(valid2),melhor_2swap=max([int(m[t]-m[s]) for t in good2],default=0),quantidade_2swaps_melhoram=len(good2),possui_escape_2swap_direto=bool(good2),possui_escape_2_passos_nao_monotonico=bool(bridge)))
         inst.append(dict(n=n,rep=rep+1,orcamento=B,otimos_locais_subotimos=len(traps),armadilhas_com_escape_2swap=sum(r['possui_escape_2swap_direto'] for r in rows if r['n']==n and r['rep']==rep+1),matriculas_guloso=int(m[greedy]),matriculas_otimas=int(best)))
-    pd.DataFrame(rows).to_csv(ROOT/'armadilhas_1swap_2swap.csv',index=False)
-    pd.DataFrame(inst).to_csv(ROOT/'resumo_armadilhas_por_instancia.csv',index=False)
+    pd.DataFrame(rows).to_csv(ROOT/'results'/'armadilhas_1swap_2swap.csv',index=False)
+    pd.DataFrame(inst).to_csv(ROOT/'results'/'resumo_armadilhas_por_instancia.csv',index=False)
     print('Instancias:',len(inst),'com armadilhas:',sum(x['otimos_locais_subotimos']>0 for x in inst))
     print('Total armadilhas:',len(rows),'com fuga direta 2swap:',sum(x['possui_escape_2swap_direto'] for x in rows),'fuga 2 passos nao monotonicos:',sum(x['possui_escape_2_passos_nao_monotonico'] for x in rows))
     print(pd.DataFrame(rows)[['n','rep','lacuna_matriculas','folga_orcamentaria','vizinhos_1swap_viaveis','quantidade_2swaps_melhoram','melhor_2swap']].to_string(index=False))

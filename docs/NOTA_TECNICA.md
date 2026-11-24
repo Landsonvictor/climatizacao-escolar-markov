@@ -4,13 +4,13 @@
 
 Esta extensão **não altera** o Censo, os custos simulados, o PostgreSQL ou os resultados históricos. Reutiliza `instance`, `kernel`, `expected_time` e `sample_instance` dos scripts existentes. Mantém as 30 instâncias de desenvolvimento já amostradas (10 de cada tamanho n = 8, 10 e 12). Os 60 casos correspondem a 30 instâncias × 2 operadores, **não** a 60 amostras independentes.
 
-Para executar, colocar `verificar_ergodicidade_absorcao.py` na raiz do projeto (com o CSV e os scripts históricos) e usar:
+Execute a partir da raiz do projeto:
 
 ```bash
-python verificar_ergodicidade_absorcao.py
+python scripts/verificar_ergodicidade_absorcao.py
 ```
 
-Saídas: `auditoria_absorcao_60_casos.csv` e `auditoria_absorcao_resumo.csv`.
+Saídas: `results/auditoria_absorcao_60_casos.csv` e `results/auditoria_absorcao_resumo.csv`.
 
 ## Espaço de estados e prova
 

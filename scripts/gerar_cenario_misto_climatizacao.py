@@ -1,5 +1,5 @@
 """Gera custos hipoteticos mistos por escola, sem acesso ou alteracao ao PostgreSQL.
-Uso: python gerar_cenario_misto_climatizacao.py entrada.tsv saida.csv
+Uso: python scripts/gerar_cenario_misto_climatizacao.py data/entrada.tsv results/saida.csv
 Colunas obrigatorias: codigo_escola, nome_escola, deficit_salas, matriculas.
 Atribui nivel a cada sala pendente, sem alegar que os niveis foram observados.
 """
@@ -40,5 +40,5 @@ def gerar(entrada: str, saida: str):
 
 if __name__ == '__main__':
     if len(sys.argv) != 3:
-        raise SystemExit('Uso: python gerar_cenario_misto_climatizacao.py entrada.tsv saida.csv')
+        raise SystemExit('Uso: python scripts/gerar_cenario_misto_climatizacao.py data/entrada.tsv results/saida.csv')
     gerar(sys.argv[1], sys.argv[2])

@@ -11,7 +11,7 @@ from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import splu
 from comparar_30_instancias_markov import sample_instance
 from comparar_operadores_swap_markov import instance, kernel
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 def reachable(trans,start):
     seen={start}; todo=[start]
@@ -69,7 +69,7 @@ def analyze(sub,b,n,rep):
     return summary,rows
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     sums=[];details=[]
     for n in (8,10,12):
         for r in range(10):
@@ -78,8 +78,8 @@ def main():
             sums.append(s);details+=rows
             print('n',n,'rep',r+1,'gain',round(s['ganho'],6),'residual',round(s['residuo_identidade'],9),flush=True)
     sf=pd.DataFrame(sums);det=pd.DataFrame(details)
-    sf.to_csv(ROOT/'decomposicao_ganho_30_instancias.csv',index=False)
-    det.to_csv(ROOT/'contribuicoes_estados_markov.csv',index=False)
+    sf.to_csv(ROOT/'results'/'decomposicao_ganho_30_instancias.csv',index=False)
+    det.to_csv(ROOT/'results'/'contribuicoes_estados_markov.csv',index=False)
     pos=sf[sf.ganho>1e-6]
     print('Validated gains:',len(pos),'of',len(sf),'max residual:',sf.residuo_identidade.abs().max())
     print('Gain median positive',pos.ganho_pct.median() if len(pos) else None,'range',pos.ganho_pct.min() if len(pos) else None,pos.ganho_pct.max() if len(pos) else None)

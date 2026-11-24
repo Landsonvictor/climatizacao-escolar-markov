@@ -1,8 +1,8 @@
 """Auditoria rápida e somente de leitura da base experimental."""
 from pathlib import Path
 import json, numpy as np, pandas as pd
-r=Path(__file__).resolve().parent
-d=pd.read_csv(r/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str})
+r = Path(__file__).resolve().parent.parent
+d = pd.read_csv(r/'data'/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str})
 e=json.loads((r/'docs/totais_verificados.json').read_text(encoding='utf-8'))
 assert d.codigo_escola.is_unique and len(d)==e['rows']
 assert d[['deficit_salas','matriculas','custo_misto_estimado']].notna().all().all()

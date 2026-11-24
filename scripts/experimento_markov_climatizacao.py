@@ -14,8 +14,8 @@ import pandas as pd
 from scipy.sparse import lil_matrix, eye
 from scipy.sparse.linalg import spsolve
 
-BASE=Path(__file__).with_name('cenario_misto_climatizacao_2025.csv')
-OUT=Path(__file__).parent
+BASE=Path(__file__).resolve().parent.parent / 'data' / 'cenario_misto_climatizacao_2025.csv'
+OUT=Path(__file__).parent.parent
 SEED=20261107
 
 def instance(df,n):
@@ -79,6 +79,6 @@ def main():
         d['instancia_n']=n;d['orcamento_instancia']=budget
         subsets.append(d)
         print(row)
-    pd.DataFrame(rows).to_csv(OUT/'resultados_markov_instancias.csv',index=False)
-    pd.concat(subsets).to_csv(OUT/'escolas_instancias_markov.csv',index=False)
+    pd.DataFrame(rows).to_csv(OUT/'results'/'resultados_markov_instancias.csv',index=False)
+    pd.concat(subsets).to_csv(OUT/'results'/'escolas_instancias_markov.csv',index=False)
 if __name__=='__main__': main()

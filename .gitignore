@@ -3,3 +3,10 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 *.zip
+
+# Backups locais de validacao
+/results/backup_30_instancias/
+/results/backup_estacionaria/
+
+# Relatorio temporario de reorganizacao
+/docs/verificacao_caminhos.txt

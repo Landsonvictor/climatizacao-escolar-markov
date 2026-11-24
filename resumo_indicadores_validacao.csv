@@ -1,5 +1,0 @@
-,folga_pct,folga_pct,folga_pct,p_mov_swap1,p_mov_swap1,p_mov_swap1,p_mov_swap2,p_mov_swap2,p_mov_swap2,p_melhora_swap2,p_melhora_swap2,p_melhora_swap2,p_piora_swap2,p_piora_swap2,p_piora_swap2,delta_matriculas_swap1,delta_matriculas_swap1,delta_matriculas_swap1,delta_matriculas_swap2,delta_matriculas_swap2,delta_matriculas_swap2
-,min,median,max,min,median,max,min,median,max,min,median,max,min,median,max,min,median,max,min,median,max
-resultado,,,,,,,,,,,,,,,,,,,,,
-melhora,0.70175,1.66865,12.07921,0.07143,0.15278,0.2,0.02381,0.05556,0.085,0.00444,0.005,0.01389,0.01667,0.05,0.08,-81.74,-52.29167,-19.1,-50.095,-27.6,-5.06429
-piora,0.27855,0.37292,0.46729,0.05556,0.05903,0.0625,0.01333,0.015,0.01667,0.01111,0.01222,0.01333,0.0,0.00278,0.00556,-9.97917,-9.58681,-9.19444,-0.50556,1.39278,3.29111

@@ -8,7 +8,7 @@ import pandas as pd
 from collections import deque, defaultdict
 from comparar_30_instancias_markov import sample_instance
 from comparar_operadores_swap_markov import instance, kernel, expected_time
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 def reachable(trans,start):
     visited={start}; stack=[start]
@@ -31,8 +31,8 @@ def reverse_target_reachable(trans,targets):
     return visited
 
 def run():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
-    traps=pd.read_csv(ROOT/'armadilhas_1swap_2swap.csv')
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    traps=pd.read_csv(ROOT/'results'/'armadilhas_1swap_2swap.csv')
     rows=[]; checks=[]
     groups={(int(n),int(rep)):g for (n,rep),g in traps.groupby(['n','rep'])}
     for n in (8,10,12):
@@ -61,8 +61,8 @@ def run():
                 tauadapt=expected_time(states,improved,s,adaptive)
                 rows.append(dict(n=n,rep=rep0+1,estado=s,matriculas_iniciais=score[s],lacuna_ate_otimo=int(r.lacuna_matriculas),vizinhos_1swap=int(r.vizinhos_1swap_viaveis),vizinhos_2swap=int(r.vizinhos_2swap_viaveis),prob_melhoria_direta_1swap=direct_p1,prob_melhoria_direta_2swap=direct_p2,tempo_esperado_melhoria_1swap=tau1,tempo_esperado_melhoria_2swap=tau2,tempo_esperado_melhoria_adaptativo=tauadapt))
     a=pd.DataFrame(rows);c=pd.DataFrame(checks)
-    a.to_csv(ROOT/'tempo_escape_armadilhas_markov.csv',index=False)
-    c.to_csv(ROOT/'verificacao_alcancabilidade_adaptativo.csv',index=False)
+    a.to_csv(ROOT/'results'/'tempo_escape_armadilhas_markov.csv',index=False)
+    c.to_csv(ROOT/'results'/'verificacao_alcancabilidade_adaptativo.csv',index=False)
     print('ARMADILHAS',len(a));print(a.to_string(index=False,float_format=lambda v:f'{v:.4f}'))
     print('ESTADOS ALCANCAVEIS',len(c),'com garantia',sum(c.todos_alcancaveis_podem_atingir_otimo))
     print('Adaptativo melhor que 1swap (escape)',sum(a.tempo_esperado_melhoria_adaptativo<a.tempo_esperado_melhoria_1swap-1e-7))

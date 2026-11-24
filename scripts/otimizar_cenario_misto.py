@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import milp, Bounds, LinearConstraint
 
-ROOT=Path(__file__).parent
-D=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str})
+ROOT=Path(__file__).parent.parent
+D=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str})
 assert len(D)==272 and D.codigo_escola.is_unique
 assert ((D.salas_simples_simuladas+D.salas_intermediarias_simuladas+D.salas_complexas_simuladas)==D.deficit_salas).all()
 assert (D.custo_misto_estimado==9000*D.salas_simples_simuladas+15000*D.salas_intermediarias_simuladas+25000*D.salas_complexas_simuladas).all()
@@ -35,5 +35,5 @@ for B in budgets:
         selections.append(selected)
     else:
         output.append({'orcamento_reais':B,'escolas_otimas':k,'matriculas_abrangidas':None,'status_solver':res.status})
-pd.DataFrame(output).to_csv(ROOT/'resultados_otimizacao_cenario_misto.csv',index=False,encoding='utf-8-sig')
-if selections: pd.concat(selections,ignore_index=True).to_csv(ROOT/'escolas_selecionadas_cenario_misto.csv',index=False,encoding='utf-8-sig')
+pd.DataFrame(output).to_csv(ROOT/'results'/'resultados_otimizacao_cenario_misto.csv',index=False,encoding='utf-8-sig')
+if selections: pd.concat(selections,ignore_index=True).to_csv(ROOT/'results'/'escolas_selecionadas_cenario_misto.csv',index=False,encoding='utf-8-sig')

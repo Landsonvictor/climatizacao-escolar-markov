@@ -15,7 +15,7 @@ from scipy.sparse.linalg import splu
 from comparar_30_instancias_markov import sample_instance
 from comparar_operadores_swap_markov import instance, kernel, expected_time
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 TOL = 1e-8
 
 
@@ -80,7 +80,7 @@ def analise_cadeia(states, target, start, transition):
 
 
 def main():
-    df = pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df = pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     output=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -96,9 +96,9 @@ def main():
                 output.append(dict(n=n,rep=rep+1,orcamento=budget,k=k,operador=name,estado_inicial_otimo=(start in target),**{a:v for a,v in out.items() if a!='distribuicao_otimos'},tempo_primeira_chegada=original))
         print('Concluidas as 10 instancias de n =',n,flush=True)
     result=pd.DataFrame(output)
-    result.to_csv(ROOT/'auditoria_absorcao_60_casos.csv',index=False)
+    result.to_csv(ROOT/'results'/'auditoria_absorcao_60_casos.csv',index=False)
     summary=result.groupby(['n','operador']).agg(casos=('rep','count'),todos_irredutiveis=('irreducivel','all'),todos_aperiodicos=('aperiodica','all'),menor_prob_absorcao=('prob_absorcao_total','min'),mediana_tempo=('tempo_absorcao','median'),maior_erro_tempos=('tempo_absorcao',lambda x:float(np.max(np.abs(x.to_numpy()-result.loc[x.index,'tempo_primeira_chegada'].to_numpy()))))).reset_index()
-    summary.to_csv(ROOT/'auditoria_absorcao_resumo.csv',index=False)
+    summary.to_csv(ROOT/'results'/'auditoria_absorcao_resumo.csv',index=False)
     print(summary.to_string(index=False),flush=True)
 
 if __name__=='__main__':main()

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from comparar_30_instancias_markov import sample_instance
 from comparar_operadores_swap_markov import instance
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 SEED=20261107
 STEPS=1600
 REPS=3
@@ -72,7 +72,7 @@ def run_path(start,n,costs,mats,budget,mode,seed,steps):
     return elapsed, rejected, len(cache)
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in (8,10,12):
       for rep in range(10):
@@ -86,10 +86,10 @@ def main():
             rows.append(dict(n=n,caso=rep+1,rep=trial_id+1,algoritmo=mode,passos=STEPS,cpu_ms=ms,cpu_us_por_tentativa=1000*ms/STEPS,esperas_e_rejeicoes=holding,estados_diagnosticados=cache))
       print('Concluído tamanho',n,flush=True)
     out=pd.DataFrame(rows)
-    out.to_csv(ROOT/'benchmark_custo_computacional_markov.csv',index=False)
+    out.to_csv(ROOT/'results'/'benchmark_custo_computacional_markov.csv',index=False)
     g=out.groupby(['n','algoritmo']).agg(mediana_us=('cpu_us_por_tentativa','median'),media_us=('cpu_us_por_tentativa','mean'),amostras=('cpu_us_por_tentativa','size')).reset_index()
-    g.to_csv(ROOT/'resumo_benchmark_markov.csv',index=False)
+    g.to_csv(ROOT/'results'/'resumo_benchmark_markov.csv',index=False)
     info=f'Python: {sys.version.split()[0]}\nNumPy: {np.__version__}\nPandas: {pd.__version__}\nPlataforma: {platform.platform()}\nCPU: {platform.processor() or "não informado"}\nTentativas por execução: {STEPS}; repetições: {REPS}; 10 instâncias por n; tempo process_time_ns.\n'
-    (ROOT/'ambiente_benchmark_markov.txt').write_text(info)
+    (ROOT/'results'/'ambiente_benchmark_markov.txt').write_text(info)
     print('\n'+g.to_string(index=False)); print('\n'+info)
 if __name__=='__main__': main()

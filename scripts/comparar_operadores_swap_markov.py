@@ -12,7 +12,7 @@ import numpy as np, pandas as pd
 from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import spsolve
 from comparar_30_instancias_markov import sample_instance
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 def instance(sub, budget):
     n=len(sub); costs=sub.custo_misto_estimado.to_numpy(int); mats=sub.matriculas.to_numpy(int)
@@ -81,7 +81,7 @@ def expected_time(states,target,start,trans):
     return float(ans[ix[start]])
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv', dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -96,12 +96,12 @@ def main():
             rows.append({'n':n,'rep':rep+1,'orcamento':b,'k':k,'estados_k':len(states),'otimo_inicial':start in target,'tempo_1swap':t_1,'tempo_2swap':t_2,'tempo_hibrido':t_h,'melhor_operador':('inicial_otimo' if start in target else min([(t_1,'1swap'),(t_2,'2swap'),(t_h,'hibrido')])[1])})
             print(n,rep+1,'states',len(states),'times',round(t_1,2),round(t_2,2),round(t_h,2),flush=True)
     out=pd.DataFrame(rows)
-    out.to_csv(ROOT/'resultados_comparacao_operadores_swap.csv',index=False)
+    out.to_csv(ROOT/'results'/'resultados_comparacao_operadores_swap.csv',index=False)
     summary=[]
     for n,g in out.groupby('n'):
         vals={'n':n,'instancias':len(g),'inicio_ja_otimo':int(g.otimo_inicial.sum()),'casos_2swap_infinito':int(np.isinf(g.tempo_2swap).sum()),'mediana_1swap':float(g.tempo_1swap.median()),'mediana_2swap_finita':float(g.tempo_2swap.replace(np.inf,np.nan).median()),'mediana_hibrido':float(g.tempo_hibrido.median()),'hibrido_melhor_1swap':int((g.tempo_hibrido<g.tempo_1swap-1e-6).sum()),'hibrido_pior_1swap':int((g.tempo_hibrido>g.tempo_1swap+1e-6).sum())}
         summary.append(vals)
     summ=pd.DataFrame(summary)
-    summ.to_csv(ROOT/'resumo_comparacao_operadores_swap.csv',index=False)
+    summ.to_csv(ROOT/'results'/'resumo_comparacao_operadores_swap.csv',index=False)
     print('\n',summ.to_string(index=False))
 if __name__=='__main__':main()

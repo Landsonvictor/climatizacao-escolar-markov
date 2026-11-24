@@ -8,10 +8,10 @@ from comparar_operadores_swap_markov import instance,kernel,expected_time
 from comparar_30_instancias_markov import sample_instance
 from validacao_independente_markov import sample_holdout
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 def main():
- df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+ df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
  rows=[]
  for group,sampler in [('desenvolvimento',sample_instance),('validacao',sample_holdout)]:
   for n in (8,10,12):
@@ -36,11 +36,11 @@ def main():
      rows.append(dict(conjunto=group,n=n,caso=rep+1,estado=s,estado_inicial=s==start,orcamento=b,folga=b-spent,folga_pct=100*(b-spent)/b,estados_viaveis=len(states),estados_disparo=len(triggered),matriculas=values[s],tempo_1swap=t1,tempo_adaptativo=ta,ganho_pct=change,resultado='melhora' if change>1e-7 else ('piora' if change < -1e-7 else 'empate'),**entries))
   print('Concluido',group,flush=True)
  out=pd.DataFrame(rows)
- out.to_csv(ROOT/'indicadores_locais_swap_60_instancias.csv',index=False)
+ out.to_csv(ROOT/'results'/'indicadores_locais_swap_60_instancias.csv',index=False)
  sel=out[(out.conjunto=='validacao')&(out.resultado!='empate')].copy()
  cols=['folga_pct','p_mov_swap1','p_mov_swap2','p_melhora_swap2','p_piora_swap2','delta_matriculas_swap1','delta_matriculas_swap2']
  summary=sel.groupby('resultado')[cols].agg(['min','median','max']).round(5)
- summary.to_csv(ROOT/'resumo_indicadores_validacao.csv')
+ summary.to_csv(ROOT/'results'/'resumo_indicadores_validacao.csv')
  print('\nEstados de ativacao',len(out),'na validacao',sum(out.conjunto=='validacao'))
  print('\nCASOS VALIDAÇÃO COM ALTERAÇÃO\n',sel[['n','caso','resultado','ganho_pct']+cols].round(4).to_string(index=False))
  print('\nRESUMO\n',summary.to_string())

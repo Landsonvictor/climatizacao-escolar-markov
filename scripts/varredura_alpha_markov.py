@@ -11,7 +11,7 @@ from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import spsolve
 from experimento_markov_climatizacao import instance
 
-ROOT=Path(__file__).parent
+ROOT=Path(__file__).parent.parent
 ALPHAS=[0,.02,.05,.10,.20,.30,.40,.50,.60,.75,.90]
 
 def build(d,budget):
@@ -48,7 +48,7 @@ def build(d,budget):
     return mats, local[mapping[0]],len(feasible),bestcount,bestenroll
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in [8,10,12]:
         d,b=instance(df,n)
@@ -60,11 +60,11 @@ def main():
             rows.append(dict(n=n,orcamento_reais=b,estados_viaveis=N,alpha=alpha,tempo_vazio=float(t[start]),tempo_medio=float(t.mean()),escolas_otimas=k,matriculas_otimas=m))
         print('instancia',n,'tempos',[(r['alpha'],round(r['tempo_vazio'],2)) for r in rows if r['n']==n],flush=True)
     out=pd.DataFrame(rows)
-    out.to_csv(ROOT/'resultados_varredura_alpha_markov.csv',index=False)
+    out.to_csv(ROOT/'results'/'resultados_varredura_alpha_markov.csv',index=False)
     summary=[]
     for n,g in out.groupby('n'):
         best=g.loc[g.tempo_vazio.idxmin()]; base=g.loc[g.alpha==0].iloc[0]
         summary.append(dict(n=n,alpha_melhor_na_grade=best.alpha,tempo_melhor=best.tempo_vazio,tempo_flip=base.tempo_vazio,variacao_pct=100*(best.tempo_vazio/base.tempo_vazio-1)))
-    pd.DataFrame(summary).to_csv(ROOT/'resumo_varredura_alpha_markov.csv',index=False)
+    pd.DataFrame(summary).to_csv(ROOT/'results'/'resumo_varredura_alpha_markov.csv',index=False)
     print(pd.DataFrame(summary).to_string(index=False))
 if __name__=='__main__': main()

@@ -7,9 +7,9 @@ import pandas as pd, numpy as np
 from scipy.stats import binomtest, wilcoxon
 from comparar_operadores_swap_markov import instance,kernel,expected_time
 from testar_regra_mobilidade import sample_new
-R=Path(__file__).resolve().parent
-D=pd.read_csv(R/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
-new=pd.read_csv(R/'resultados_regra_mobilidade.csv')
+R=Path(__file__).resolve().parent.parent
+D=pd.read_csv(R/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+new=pd.read_csv(R/'results'/'resultados_regra_mobilidade.csv')
 new=new[new.conjunto=='novo_teste'].copy()
 assert len(new)==30 and new.limiar.nunique()==1 and np.isclose(new.limiar.iloc[0],.2)
 rows=[]
@@ -29,7 +29,7 @@ for n in (8,10,12):
     t_new=float(r.tempo_regra)
     rows.append(dict(n=n,caso=rep+1,orcamento=b,estados=len(states),tempo_1swap=t_base,tempo_adaptativo_antigo=t_old,tempo_regra_mobilidade=t_new,delta_regra_vs_antigo=t_new-t_old,delta_regra_vs_baseline=t_new-t_base))
 out=pd.DataFrame(rows)
-out.to_csv(R/'comparacao_pareada_corrigida.csv',index=False)
+out.to_csv(R/'results'/'comparacao_pareada_corrigida.csv',index=False)
 
 def stat(col):
  a=out[col].to_numpy(float)
@@ -38,5 +38,5 @@ def stat(col):
  p=float(binomtest(better,len(dif),.5).pvalue) if len(dif) else 1.0
  return dict(melhorias=better,pioras=worse,empates=tie,media_delta_tentativas=float(a.mean()),mediana_delta_tentativas=float(np.median(a)),teste_sinais_p=p)
 summary=pd.DataFrame([dict(comparacao='Regra mobilidade vs adaptativo anterior',**stat('delta_regra_vs_antigo')),dict(comparacao='Regra mobilidade vs 1-swap',**stat('delta_regra_vs_baseline'))])
-summary.to_csv(R/'resumo_comparacao_pareada_corrigida.csv',index=False)
+summary.to_csv(R/'results'/'resumo_comparacao_pareada_corrigida.csv',index=False)
 print(summary.to_string(index=False));print('n=',len(out),'mean times',out[['tempo_1swap','tempo_adaptativo_antigo','tempo_regra_mobilidade']].mean().to_dict())

@@ -1,11 +1,11 @@
 """Holdout de 30 instancias (semente diferente), regra beta=1 congelada.
 Executar: python validacao_independente_markov.py
-Requer CSV cenario_misto_climatizacao_2025.csv no mesmo diretorio.
+Requer data/cenario_misto_climatizacao_2025.csv.
 """
 from pathlib import Path
 import numpy as np, pandas as pd
 from comparar_operadores_swap_markov import instance,kernel,expected_time
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 SEED_HOLDOUT=20261201
 
 def sample_holdout(df,n,rep):
@@ -16,7 +16,7 @@ def sample_holdout(df,n,rep):
     return sub,budget
 
 def main():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -37,12 +37,12 @@ def main():
             rows.append(dict(n=n,rep=rep+1,seed=SEED_HOLDOUT+1000*n+rep,budget=b,k=k,states_k=len(states),initial_optimal=start in target,local_traps=traps,t_1swap=t1,t_adapt=ta,gain_pct=gain,delta=t1-ta,instance_codes=';'.join(sub.codigo_escola)))
             print(f'{n}/{rep+1} states={len(states)} traps={traps} t1={t1:.3f} tA={ta:.3f} gain={gain:.3f}%',flush=True)
     out=pd.DataFrame(rows)
-    out.to_csv(ROOT/'validacao_independente_30_instancias.csv',index=False)
+    out.to_csv(ROOT/'results'/'validacao_independente_30_instancias.csv',index=False)
     grouped=[]
     for n,g in out.groupby('n'):
         grouped.append(dict(n=n,instances=len(g),improved=int((g.delta>1e-7).sum()),worsened=int((g.delta<-1e-7).sum()),tied=int((abs(g.delta)<=1e-7).sum()),infinite=int((~np.isfinite(g.t_adapt)).sum()),trapped_instances=int((g.local_traps>0).sum()),median_t1=float(g.t_1swap.median()),median_t_adapt=float(g.t_adapt.median()),mean_gain_pct=float(g.gain_pct.mean()),max_gain_pct=float(g.gain_pct.max()),min_gain_pct=float(g.gain_pct.min())))
     summary=pd.DataFrame(grouped)
-    summary.to_csv(ROOT/'resumo_validacao_independente.csv',index=False)
+    summary.to_csv(ROOT/'results'/'resumo_validacao_independente.csv',index=False)
     print('\nSUMMARY\n',summary.to_string(index=False),flush=True)
     print('\nALL: improved',int((out.delta>1e-7).sum()),'worsened',int((out.delta<-1e-7).sum()),'ties',int((abs(out.delta)<=1e-7).sum()),'mean_gain',out.gain_pct.mean(),flush=True)
 if __name__=='__main__':main()

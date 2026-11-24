@@ -31,7 +31,7 @@ Em que condições operadores 1-swap, 2-swap e estratégias de seleção depende
 | Guloso + adaptativo anterior | 2-swap apenas quando não há melhoria por 1-swap | Ganhou em 7/30 do desenvolvimento | No conjunto independente ganhou 5, perdeu 2 e empatou 23 |
 | Guloso + regra de mobilidade | Ativa 2-swap em estado sem melhoria por 1-swap quando v2/v1 >= 0,20 | Ganhou 3/30 no novo conjunto, perdeu 2, empatou 25 | Ganhos modestos; custo de diagnóstico não contabilizado |
 
-**Importante:** a comparação adaptativo anterior × regra de mobilidade só é válida quando ambos usam *exatamente as mesmas instâncias* (escolas, orçamento, ponto inicial e gerador). O arquivo `comparacao_pareada_corrigida.csv` recompõe essa comparação no conjunto novo utilizado para a regra de mobilidade. Não combinar linhas com iguais n e rep de amostras que tiveram sementes diferentes.
+**Importante:** a comparação adaptativo anterior × regra de mobilidade só é válida quando ambos usam *exatamente as mesmas instâncias* (escolas, orçamento, ponto inicial e gerador). O arquivo `results/comparacao_pareada_corrigida.csv` recompõe essa comparação no conjunto novo utilizado para a regra de mobilidade. Não combinar linhas com iguais n e rep de amostras que tiveram sementes diferentes.
 
 ## Comparação pareada auditada — 30 instâncias do teste da regra de mobilidade
 
@@ -62,9 +62,9 @@ Antes de afirmar robustez, ainda é necessário: (1) replicação externa e mais
 
 ## Arquivos que reproduzem esta síntese
 
-- `consolidar_e_auditar_markov.py`: reconstrói kernels do 1-swap e do adaptativo anterior nas novas instâncias e confronta com o CSV da regra de mobilidade.
-- `comparacao_pareada_corrigida.csv`: linhas comparáveis nas mesmas 30 instâncias.
-- `resumo_comparacao_pareada_corrigida.csv`: contagens, diferenças médias, teste exato dos sinais.
-- `resultados_30_instancias_markov.csv`, `resultados_comparacao_operadores_swap.csv`, `resultados_swap_adaptativo_30_instancias.csv`, `validacao_independente_30_instancias.csv`, `resultados_regra_mobilidade.csv`: resultados de fases anteriores.
+- `scripts/consolidar_e_auditar_markov.py`: reconstrói kernels do 1-swap e do adaptativo anterior nas novas instâncias e confronta com o CSV da regra de mobilidade.
+- `results/comparacao_pareada_corrigida.csv`: linhas comparáveis nas mesmas 30 instâncias.
+- `results/resumo_comparacao_pareada_corrigida.csv`: contagens, diferenças médias, teste exato dos sinais.
+- `results/resultados_30_instancias_markov.csv`, `results/resultados_comparacao_operadores_swap.csv`, `results/resultados_swap_adaptativo_30_instancias.csv`, `results/validacao_independente_30_instancias.csv`, `results/resultados_regra_mobilidade.csv`: resultados de fases anteriores.
 
 **Integridade:** nenhum comando modifica PostgreSQL. O checklist de etapas do projeto não foi atualizado.

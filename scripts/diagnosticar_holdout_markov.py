@@ -9,7 +9,7 @@ from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import spsolve
 from comparar_operadores_swap_markov import instance, kernel
 from validacao_independente_markov import sample_holdout
-P=Path(__file__).resolve().parent
+P=Path(__file__).resolve().parent.parent
 
 def hitting_vector(states,target,trans):
     non=[s for s in states if s not in target]
@@ -24,7 +24,7 @@ def hitting_vector(states,target,trans):
     return {**{s:float(z[idx[s]]) for s in non},**{s:0. for s in target}},idx,q
 
 def main():
-    df=pd.read_csv(P/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(P/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     overall=[];details=[]
     for n in (8,10,12):
       for rep in range(10):
@@ -64,7 +64,7 @@ def main():
         assert abs(sum_contrib-(ta[start]-t1[start]))<1e-7,(n,rep,sum_contrib,ta[start]-t1[start])
         overall.append(dict(n=n,caso=rep+1,orcamento=b,estados_k=len(states),estados_disparo=len(triggers),tempo_1swap=t1[start],tempo_adaptativo=ta[start],ganho_pct=(t1[start]-ta[start])/t1[start]*100,delta_tempo=ta[start]-t1[start],soma_contribuicoes=sum_contrib,efeitos_locais_favoraveis=sum(1 for x in details if x['n']==n and x['caso']==rep+1 and x['efeito_local_sobre_tempo_baseline']<0),efeitos_locais_desfavoraveis=sum(1 for x in details if x['n']==n and x['caso']==rep+1 and x['efeito_local_sobre_tempo_baseline']>0)))
     results=pd.DataFrame(overall); states=pd.DataFrame(details)
-    results.to_csv(P/'diagnostico_independente_sete_casos.csv',index=False)
-    states.to_csv(P/'contribuicoes_independentes_por_estado.csv',index=False)
+    results.to_csv(P/'results'/'diagnostico_independente_sete_casos.csv',index=False)
+    states.to_csv(P/'results'/'contribuicoes_independentes_por_estado.csv',index=False)
     print(results.round(3).to_string(index=False));print('\nESTADOS:\n',states.round(3).to_string(index=False));print('Arquivos gravados')
 if __name__=='__main__':main()

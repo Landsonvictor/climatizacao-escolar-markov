@@ -9,11 +9,11 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from comparar_30_instancias_markov import sample_instance
 from comparar_operadores_swap_markov import instance, kernel, expected_time
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 BETAS=(0.,.1,.25,.5,.75,.9,1.)
 
 def run():
-    df=pd.read_csv(ROOT/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
+    df=pd.read_csv(ROOT/'data'/'cenario_misto_climatizacao_2025.csv',dtype={'codigo_escola':str}).sort_values('codigo_escola').reset_index(drop=True)
     rows=[]
     for n in (8,10,12):
         for rep in range(10):
@@ -34,13 +34,13 @@ def run():
                 rows.append(dict(n=n,rep=rep+1,orcamento=b,k=k,estados_k=len(states),inicio_otimo=start in target,beta=beta,tempo_1swap=base,tempo_adaptativo=t,razao_tempo=(t/base if base>0 else np.nan),melhoria_pct=(100*(base-t)/base if base>0 else np.nan),estados_sem_melhoria_1swap=sum(not v for v in improvements.values())))
             print('n',n,'rep',rep+1,'base',round(base,2),'best',min((r['tempo_adaptativo'],r['beta']) for r in rows[-len(BETAS):]),flush=True)
     out=pd.DataFrame(rows)
-    out.to_csv(ROOT/'resultados_swap_adaptativo_30_instancias.csv',index=False)
+    out.to_csv(ROOT/'results'/'resultados_swap_adaptativo_30_instancias.csv',index=False)
     summary=[]
     for (n,beta),g in out.groupby(['n','beta']):
         nonzero=g[g.tempo_1swap>1e-10]
         summary.append(dict(n=n,beta=beta,instancias=len(g),inicio_ja_otimo=int(g.inicio_otimo.sum()),mediana_base=float(g.tempo_1swap.median()),mediana_adaptativo=float(g.tempo_adaptativo.median()),ganhou=int((g.tempo_adaptativo<g.tempo_1swap-1e-7).sum()),perdeu=int((g.tempo_adaptativo>g.tempo_1swap+1e-7).sum()),empatou=int((abs(g.tempo_adaptativo-g.tempo_1swap)<=1e-7).sum()),tempo_infinito=int(np.isinf(g.tempo_adaptativo).sum()),mediana_reducao_pct=float(nonzero.melhoria_pct.median()) if len(nonzero) else np.nan))
     sm=pd.DataFrame(summary)
-    sm.to_csv(ROOT/'resumo_swap_adaptativo_30_instancias.csv',index=False)
+    sm.to_csv(ROOT/'results'/'resumo_swap_adaptativo_30_instancias.csv',index=False)
     print('\nRESUMO\n',sm.to_string(index=False))
     print('\nOVERALL')
     for beta,g in out.groupby('beta'):
